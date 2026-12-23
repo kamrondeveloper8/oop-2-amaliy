@@ -12,3 +12,4 @@ C:\Users\husan\Desktop\c#\obj\Debug\net10.0\refint\c#.dll
 C:\Users\husan\Desktop\c#\obj\Debug\net10.0\c#.pdb
 C:\Users\husan\Desktop\c#\obj\Debug\net10.0\c#.genruntimeconfig.cache
 C:\Users\husan\Desktop\c#\obj\Debug\net10.0\ref\c#.dll
+C:\Users\husan\Desktop\c#\obj\Debug\net10.0\c#.sourcelink.json

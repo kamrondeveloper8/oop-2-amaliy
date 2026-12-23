@@ -1,14 +1,16 @@
-﻿class Book
+﻿class Car
 {
     private string name;
-    private string author;
-    private int price;
-
-    public Book(string name)
+    private int year;
+    private decimal speed;
+    private decimal price;
+    public Car(string name, int year, decimal speed, decimal price)
     {
-        this.name = name;
+        Name = name;
+        Year = year;
+        Speed = speed;
+        Price = price;
     }
-
     public string Name
     {
         get
@@ -23,31 +25,47 @@
             }
             else
             {
-                Console.WriteLine("(name) matn kiritilmadi!");
+                Console.WriteLine("iltimos nomini kiriting");
             }
         }
     }
-
-    public string Author
+    public int Year
     {
         get
         {
-            return author;
+            return year;
         }
         set
         {
-            if (value != "")
+            if (value > 0)
             {
-                author = value;
+                year = value;
             }
             else
             {
-                Console.WriteLine("(author) matn kiritilmadi!");
+                Console.WriteLine("iltimos yilni kiriting");
             }
         }
     }
-
-    public int Price
+    public decimal Speed
+    {
+        get
+        {
+            return speed;
+        }
+        set
+        {
+            if (value > 0)
+            {
+                speed = value;
+            }
+            else
+            {
+                Console.WriteLine("ilitmos tezlikni kiriting");
+            }
+        }
+    }
+    public decimal Price
     {
         get
         {
@@ -55,29 +73,45 @@
         }
         set
         {
-            if (value >= 0)
+            if (value > 0)
             {
                 price = value;
             }
             else
             {
-                Console.WriteLine("manfiy son kiritmang!");
+                Console.WriteLine("iltimos narxni kiriting");
             }
         }
     }
-
-    public void Info()
+    public string GetCarInfo()
     {
-        Console.WriteLine($"Kitob nomi: {name}\nKitob muallifi: {author}\nKitob narxi: {price}");
+        return $"Mashina nomi: {name}\n" +
+               $"Mashina yili: {year}\n" +
+               $"Mashina tezligi: {speed}\n" +
+               $"Mashina narxi: {price}\n";
+    }
+    public decimal CalculateDeperciation(int years)
+    {
+        decimal newPrice = price;
+        for (int i = 0; i < years; i++)
+        {
+            newPrice *= 0.9m;
+            Console.WriteLine($"{i+1}-yil {newPrice:F3}");
+        }
+        return newPrice;
     }
 }
 class Program
 {
     static void Main()
     {
-        Book book = new Book("Tush");
-        book.Author = "Navoiy";
-        book.Price = 12;
-        book.Info();
+        Car car = new Car("Li 9",2024,200m,25.500m);
+        Console.WriteLine(car.GetCarInfo());
+        car.Name = "Leapmotor";
+        car.Year = 2025;
+        car.Speed = 299m;
+        car.Price = 27.500m;
+        Console.WriteLine(car.GetCarInfo());
+        decimal deperciation = car.CalculateDeperciation(3);
     }
 }
