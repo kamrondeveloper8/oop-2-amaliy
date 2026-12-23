@@ -90,13 +90,13 @@
                $"Mashina tezligi: {speed}\n" +
                $"Mashina narxi: {price}\n";
     }
-    public decimal CalculateDeperciation(int years)
+    public decimal CalculateDepreciation(int years)
     {
         decimal newPrice = price;
         for (int i = 0; i < years; i++)
         {
             newPrice *= 0.9m;
-            Console.WriteLine($"{i+1}-yil {newPrice:F3}");
+            Console.WriteLine($"{i+1}-yil {newPrice:F2}");
         }
         return newPrice;
     }
@@ -112,6 +112,6 @@ class Program
         car.Speed = 299m;
         car.Price = 27.500m;
         Console.WriteLine(car.GetCarInfo());
-        decimal deperciation = car.CalculateDeperciation(3);
+        decimal depreciation = car.CalculateDepreciation(3);
     }
 }
